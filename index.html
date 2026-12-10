@@ -42,7 +42,8 @@
   button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.1)}
   button:disabled{background:rgba(255,255,255,.12);color:rgba(255,255,255,.4);box-shadow:none;cursor:not-allowed}
   .msg{font-size:.9rem;color:var(--mute)}
-  .msg.ok{color:var(--ok)} .msg.err{color:var(--err)}
+  .msg.ok{color:var(--ok)} .msg.err{color:var(--err)} .msg.warn{color:var(--warn)}
+  .warn-box{display:none;margin-top:10px;font-size:.8rem;line-height:1.35;color:var(--warn);background:rgba(255,207,92,.08);border:1px solid rgba(255,207,92,.3);border-radius:8px;padding:7px 10px}
   .stats{display:none;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
   .stat{background:rgba(255,255,255,.07);border:1px solid var(--glass-b);border-radius:10px;padding:8px 6px;text-align:center}
   .stat b{display:block;font-size:1.25rem}
@@ -76,7 +77,7 @@
       <label class="drop" id="drop" for="file">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
         <strong>Clique ou arraste o arquivo Excel aqui</strong>
-        <span>.xlsx, .xls ou .csv</span>
+        <span>Planilha DISPONIBILIDADE DE ESTOQUE (aba Solução) · .xlsx, .xls ou .csv</span>
       </label>
       <input type="file" id="file" accept=".xlsx,.xls,.csv">
       <div class="file" id="fileName"></div>
@@ -86,6 +87,7 @@
         <div class="stat p"><b id="sP">0</b><span>Parcial</span></div>
         <div class="stat bad"><b id="sN">0</b><span>Não atend.</span></div>
       </div>
+      <div class="warn-box" id="warn"></div>
       <div class="row">
         <button id="gen" disabled>Gerar arquivo</button>
         <div class="msg" id="msg"></div>
@@ -184,15 +186,41 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     return {buy:buy, status:status};
   }
 
-  function process(rows){
-    var out = [];
-    for (var i = 1; i < rows.length; i++){
+  function blank(v){ return v === null || v === undefined || String(v).trim() === ''; }
+
+  // Localiza a linha de cabeçalho e as colunas pelo texto; se não achar, usa linha 1 e colunas A-D.
+  function locate(rows){
+    var found = null;
+    for (var i = 0; i < Math.min(rows.length, 40) && !found; i++){
       var r = rows[i] || [];
-      var code = r[0];
-      if (code === null || code === undefined || String(code).trim() === '') continue;
-      var need = (r[1] === undefined || r[1] === null) ? '' : r[1];
-      var jac = parseJacarei(r[2]);
-      var stock = parseOutras(r[3]);
+      for (var c = 0; c < r.length; c++){
+        if (/c[oó]digos?\s+indispon/i.test(String(r[c]))) { found = {row:i, code:c}; break; }
+      }
+    }
+    if (!found) return {row:0, code:0, qty:1, jac:2, out:3, detected:false};
+    var h = rows[found.row], res = {row:found.row, code:found.code, qty:found.code+1, jac:found.code+2, out:found.code+3, detected:true};
+    for (var k = 0; k < h.length; k++){
+      var s = String(h[k]);
+      if (/quantidades?\s+necess/i.test(s)) res.qty = k;
+      else if (/alternativos\s+dispon|jacare/i.test(s)) res.jac = k;
+      else if (/outras\s+plantas/i.test(s)) res.out = k;
+    }
+    return res;
+  }
+
+  function process(rows, loc){
+    var out = [], missStock = 0, missQty = 0;
+    for (var i = loc.row + 1; i < rows.length; i++){
+      var r = rows[i] || [];
+      var code = r[loc.code];
+      if (blank(code)) continue;
+      if (typeof code === 'string') code = code.trim();
+      var rawQty = r[loc.qty];
+      var need = blank(rawQty) ? '' : rawQty;
+      if (blank(rawQty)) missQty++;
+      if (blank(r[loc.jac]) && blank(r[loc.out])) missStock++;
+      var jac = parseJacarei(r[loc.jac]);
+      var stock = parseOutras(r[loc.out]);
       if (typeof jac === 'number') stock.BNA1 = jac;
       var al = allocate(need, stock);
       var line = [code, need, al.status].concat(al.buy);
@@ -202,7 +230,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
       });
       out.push(line);
     }
-    return out;
+    return {data:out, missStock:missStock, missQty:missQty};
   }
 
   function renderStats(data){
@@ -217,20 +245,36 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
   function handleFile(f){
     if (!f) return;
-    setMsg('');
+    setMsg('Lendo arquivo...');
+    var warn = document.getElementById('warn'); warn.style.display = 'none'; warn.textContent = '';
+    genBtn.disabled = true; workbookData = null;
     fileName.innerHTML = 'Arquivo: <b></b>'; fileName.querySelector('b').textContent = f.name;
     baseName = f.name.replace(/\.[^.]+$/, '');
     var reader = new FileReader();
     reader.onload = function(e){
       try{
-        var wb = XLSX.read(e.target.result, {type:'array'});
+        // lê somente a primeira aba (Solução); ignora Estoque/Alternativas, que são enormes
+        var wb = XLSX.read(e.target.result, {type:'array', sheets:0});
         var ws = wb.Sheets[wb.SheetNames[0]];
         var rows = XLSX.utils.sheet_to_json(ws, {header:1, defval:'', raw:true});
-        workbookData = process(rows);
-        if (!workbookData.length) throw new Error('Nenhuma linha com código encontrada.');
+        var loc = locate(rows);
+        var res = process(rows, loc);
+        if (!res.data.length) throw new Error('Nenhum código encontrado na primeira coluna' + (loc.detected ? ' abaixo do cabeçalho (linha ' + (loc.row + 1) + ')' : '') + '. Preencha os códigos e as quantidades antes de anexar.');
+        var msgs = [];
+        if (res.missStock === res.data.length){
+          renderStats(res.data);
+          setMsg('Sem resultados nas colunas de estoque.', 'err');
+          warn.textContent = 'As colunas "Alternativos Disponíveis" e "Disponibilidades em Outras Plantas" estão vazias. Abra a planilha no Excel, aguarde o cálculo das fórmulas (ou pressione F9), salve e anexe de novo.';
+          warn.style.display = 'block';
+          return;
+        }
+        if (res.missStock > 0) msgs.push(res.missStock + ' código(s) sem resultado de estoque (colunas C/D vazias). Eles aparecem como Indisponível; confira se o Excel terminou de calcular.');
+        if (res.missQty > 0) msgs.push(res.missQty + ' código(s) sem quantidade necessária. Ficam sem Disponibilidade.');
+        workbookData = res.data;
         renderStats(workbookData);
         genBtn.disabled = false;
         setMsg('Pronto para gerar.', 'ok');
+        if (msgs.length){ warn.textContent = msgs.join(' '); warn.style.display = 'block'; }
       }catch(err){
         workbookData = null; genBtn.disabled = true;
         setMsg('Erro ao ler o arquivo: ' + err.message, 'err');
