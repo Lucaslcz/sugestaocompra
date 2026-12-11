@@ -138,8 +138,8 @@
       <h2>1 · Planilha de agrupamentos</h2>
       <label class="drop" id="dropAgr" for="fileAgr">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-        <strong>Clique ou arraste a planilha de agrupamentos</strong>
-        <span>Colunas "Códigos" e "Agrupamento" · .xlsx, .xls ou .csv</span>
+        <strong>Clique ou arraste a planilha de agrupamentos (BD_AGRUP)</strong>
+        <span>Colunas "CÓD.AGRUPADO" e "AGRUPAMENTO" (aba A_COD) · .xlsx, .xls ou .csv</span>
       </label>
       <input type="file" id="fileAgr" accept=".xlsx,.xls,.csv">
       <div class="file" id="fileNameAgr"></div>
@@ -167,7 +167,7 @@
       <div class="row" style="margin-top:0">
         <button class="ghost" id="forget">Esquecer token deste navegador</button>
       </div>
-      <p class="hint">Cada upload apaga os agrupamentos anteriores e regrava o arquivo <b>agrupamentos.json</b> na raiz do repositório. O token fica guardado só neste navegador.</p>
+      <p class="hint">Cada upload apaga os agrupamentos anteriores e regrava o arquivo <b>agrupamento.json</b> na raiz do repositório. O token fica guardado só neste navegador.</p>
     </section>
   </div>
 </div>
@@ -192,7 +192,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   ];
   // Localização (aba CNPJ) -> planta
   var LOC_ALIAS = {'jacarei':'BNA1','minas':'BNA2','espirito santo':'BNA3','parauapebas':'BNA4','minas gerais':'BNA5','campinas':'BNB2'};
-  var JSON_PATH = 'agrupamentos.json';
+  var JSON_PATH = 'agrupamento.json';
   var HEADER = ['Códigos','Quantidade necessária','Disponibilidade']
     .concat(PLANTS.map(function(p){return 'Comprar\n' + p.name;}))
     .concat(PLANTS.map(function(p){return p.name;}));
@@ -224,13 +224,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     var c2g = new Map(), g2c = new Map(), seen = new Set();
     items.forEach(function(it){
       var code = String(it[0]), g = String(it[1]), k = key(code);
-      c2g.set(k, g);
       var sk = g + '\u0001' + k;
       if (seen.has(sk)) return; seen.add(sk);
+      if (!c2g.has(k)) c2g.set(k, []);
+      c2g.get(k).push(g);                       // um código pode estar em mais de um agrupamento
       if (!g2c.has(g)) g2c.set(g, []);
       g2c.get(g).push(code);
     });
-    return {code2group:c2g, group2codes:g2c, total:items.length, groups:g2c.size, updated:updated || null, items:items};
+    return {code2groups:c2g, group2codes:g2c, total:items.length, groups:g2c.size, updated:updated || null, items:items};
   }
   function fmtDate(iso){
     if (!iso) return '';
@@ -507,11 +508,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   function buildAlternativos(){
     var rows = [ALT_HEADER], merges = [], blockEnds = {}, altCount = 0;
     searchedList.forEach(function(s){
-      var k = key(s.code), g = AG.code2group.get(k);
-      var list = [];
-      if (g){
-        (AG.group2codes.get(g) || []).forEach(function(c){ if (key(c) !== k) list.push(c); });
-      }
+      var k = key(s.code), gs = AG.code2groups.get(k) || [], g = gs.join(' / ');
+      var list = [], seenAlt = {};
+      gs.forEach(function(gr){
+        (AG.group2codes.get(gr) || []).forEach(function(c){
+          var kc = key(c);
+          if (kc !== k && !seenAlt[kc]){ seenAlt[kc] = true; list.push(c); }
+        });
+      });
       var start = rows.length;
       var label = (g ? g : '—') + '\n' + s.code;
       if (!list.length){
@@ -571,15 +575,17 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   function parseAgrupamentos(rows){
     var hi = -1, ic = -1, ia = -1;
     for (var i = 0; i < Math.min(rows.length, 30) && hi < 0; i++){
-      var r = rows[i] || [], c = -1, a = -1;
+      var r = rows[i] || [], c1 = -1, c2 = -1, a = -1;
       for (var k = 0; k < r.length; k++){
         var s = String(r[k]);
         if (a < 0 && /agrupamento/i.test(s)) a = k;
-        else if (c < 0 && /c[oó]digo|codifica/i.test(s)) c = k;
+        else if (c1 < 0 && /c[oó]d\.?\s*agrupado/i.test(s)) c1 = k;       // CÓD.AGRUPADO
+        else if (c2 < 0 && /c[oó]digo|codifica/i.test(s)) c2 = k;           // Códigos / Codificação
       }
+      var c = c1 >= 0 ? c1 : c2;
       if (c >= 0 && a >= 0){ hi = i; ic = c; ia = a; }
     }
-    if (hi < 0) throw new Error('Não encontrei as colunas "Códigos" e "Agrupamento" no cabeçalho.');
+    if (hi < 0) throw new Error('Não encontrei as colunas "CÓD.AGRUPADO" e "AGRUPAMENTO" no cabeçalho.');
     var items = [], last = '';
     for (var j = hi + 1; j < rows.length; j++){
       var rr = rows[j] || [];
@@ -593,17 +599,27 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 
   function handleAgr(f){
     if (!f) return;
-    setMsgAgr('Lendo arquivo...'); saveBtn.disabled = true; pendingItems = null;
+    setMsgAgr('Lendo arquivo (pode levar alguns segundos)...'); saveBtn.disabled = true; pendingItems = null;
     $('fileNameAgr').innerHTML = 'Arquivo: <b></b>'; $('fileNameAgr').querySelector('b').textContent = f.name;
     var reader = new FileReader();
     reader.onload = function(e){
       later(function(){
         try{
           var buf = e.target.result, names = readNames(buf);
-          var pick = names[0];
-          names.forEach(function(n){ if (/^alternativas?$/i.test(n.trim())) pick = n; });
-          var wb = readSheets(buf, [pick]);
-          var items = parseAgrupamentos(sheetRows(wb.Sheets[pick]));
+          var cand = [];
+          var addC = function(n){ if (n !== undefined && cand.indexOf(n) < 0) cand.push(n); };
+          names.forEach(function(n){ if (/^a[_\s-]?cod$/i.test(n.trim())) addC(n); });
+          names.forEach(function(n){ if (/^alternativas?$/i.test(n.trim())) addC(n); });
+          if (names.length === 1) addC(names[0]);
+          addC(names[1]); addC(names[0]);
+          var items = null, lastErr = null;
+          for (var ci = 0; ci < cand.length && !items; ci++){
+            try{
+              var wb = readSheets(buf, [cand[ci]]);
+              items = parseAgrupamentos(sheetRows(wb.Sheets[cand[ci]]));
+            }catch(er){ lastErr = er; items = null; }
+          }
+          if (!items) throw (lastErr || new Error('Planilha sem dados.'));
           if (!items.length) throw new Error('Nenhuma linha com código e agrupamento encontrada.');
           pendingItems = items;
           var groups = new Set(items.map(function(x){ return x[1]; }));
