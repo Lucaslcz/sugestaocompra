@@ -128,7 +128,7 @@
         <li><span class="n">5</span><span class="pn">Espirito Santo ES<small>BNA3</small></span><span class="cnpj">09.066.194/0002-83</span></li>
         <li><span class="n">6</span><span class="pn">Parauapebas PA<small>BNA4</small></span><span class="cnpj">09.066.194/0011-74</span></li>
       </ul>
-      <p class="hint">A compra sai da primeira planta com estoque e completa nas seguintes até atender a quantidade. O Excel gerado tem a aba <b>Sugestão</b> e a aba <b>Alternativos</b> (códigos do mesmo agrupamento).</p>
+      <p class="hint">A compra sai da primeira planta com estoque e completa nas seguintes até atender a quantidade. O Excel gerado reúne as sugestões e os alternativos disponíveis na própria aba <b>Sugestão</b>.</p>
     </section>
   </div>
 
@@ -195,8 +195,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   var JSON_PATH = 'agrupamento.json';
   var HEADER = ['Códigos','Quantidade necessária','Disponibilidade']
     .concat(PLANTS.map(function(p){return 'Comprar\n' + p.name;}))
+    .concat(['Alternativos disponíveis'])
     .concat(PLANTS.map(function(p){return p.name;}));
-  var ALT_HEADER = ['Agrupamento','Códigos'].concat(HEADER.slice(1));
 
   function $(id){ return document.getElementById(id); }
   function blank(v){ return v === null || v === undefined || String(v).trim() === ''; }
@@ -493,7 +493,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         var cell = ws[addr];
         if (!cell){ if (!(blockEnds && C === 0)) continue; cell = ws[addr] = {t:'s', v:''}; }
         var st = {alignment:{horizontal: leftCols[C] ? 'left' : 'center', vertical:'center', wrapText: R === 0 || !!wrapCols[C]}};
-        if (R === 0) st.fill = {patternType:'solid', fgColor:{rgb:'FFFF00'}};
+        if (R === 0){
+          st.fill = {patternType:'solid', fgColor:{rgb:C <= 9 ? '00B0F0' : 'B7DEE8'}};
+          st.font = {color:{rgb:'000000'}, bold:false};
+        }
         if (blockEnds && blockEnds[R]) st.border = {bottom:THIN};
         cell.s = st;
       }
@@ -505,64 +508,38 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     return o;
   }
 
-  function buildAlternativos(){
-    var rows = [ALT_HEADER], merges = [], blockEnds = {}, altCount = 0;
-    searchedList.forEach(function(s){
-      var k = key(s.code), gs = AG.code2groups.get(k) || [], g = gs.join(' / ');
-      var list = [], seenAlt = {};
-      gs.forEach(function(gr){
-        (AG.group2codes.get(gr) || []).forEach(function(c){
-          var kc = key(c);
-          if (kc !== k && !seenAlt[kc]){ seenAlt[kc] = true; list.push(c); }
-        });
+  function alternativosDisponiveis(code){
+    if (!AG) return 'Sem Alternativo';
+    var k = key(code), gs = AG.code2groups.get(k) || [];
+    var list = [], seenAlt = {};
+    gs.forEach(function(gr){
+      (AG.group2codes.get(gr) || []).forEach(function(c){
+        var kc = key(c);
+        if (kc !== k && !seenAlt[kc]){ seenAlt[kc] = true; list.push(c); }
       });
-      var start = rows.length;
-      var label = (g ? g : '—') + '\n' + s.code;
-      if (!list.length){
-        var empty = [label, 'Sem alternativos', '', ''];
-        for (var i = 0; i < PLANTS.length * 2; i++) empty.push('');
-        rows.push(empty);
-      } else {
-        list.forEach(function(c, idx){
-          var st = stockOf(c), stock = {};
-          PLANTS.forEach(function(p){ if (st[p.id] > 0) stock[p.id] = st[p.id]; });
-          var al = allocate(s.need, stock);
-          var line = [idx === 0 ? label : '', c, s.need, al.status].concat(al.buy);
-          PLANTS.forEach(function(p){ line.push(stock[p.id] !== undefined ? stock[p.id] : 'Indisponível'); });
-          rows.push(line);
-          altCount++;
-        });
-      }
-      var end = rows.length - 1;
-      if (end > start) merges.push({s:{r:start, c:0}, e:{r:end, c:0}});
-      blockEnds[end] = true;
     });
-    var ws = XLSX.utils.aoa_to_sheet(rows);
-    ws['!merges'] = merges;
-    ws['!cols'] = [{wch:24},{wch:26},{wch:16},{wch:18}].concat(PLANTS.map(function(){return {wch:16};})).concat(PLANTS.map(function(){return {wch:16};}));
-    ws['!rows'] = [{hpt:32}];
-    styleSheet(ws, {1:true}, {0:true}, blockEnds);
-    return {ws:ws, count:altCount};
+    if (!list.length) return 'Sem Alternativo';
+    var withStock = [];
+    list.forEach(function(c){
+      var st = stockOf(c), total = 0;
+      PLANTS.forEach(function(p){ total += Number(st[p.id]) || 0; });
+      if (total > 0) withStock.push(String(c) + ' (' + total + ')');
+    });
+    return withStock.length ? withStock.join(', ') : 'Saldo zerado';
   }
 
   genBtn.addEventListener('click', function(){
     if (!sugData) return;
-    var ws = XLSX.utils.aoa_to_sheet([HEADER].concat(sugData));
-    ws['!cols'] = [{wch:22},{wch:22},{wch:18}].concat(PLANTS.map(function(){return {wch:16};})).concat(PLANTS.map(function(){return {wch:16};}));
+    var rows = sugData.map(function(r){
+      return r.slice(0, 9).concat([alternativosDisponiveis(r[0])], r.slice(9));
+    });
+    var ws = XLSX.utils.aoa_to_sheet([HEADER].concat(rows));
+    ws['!cols'] = [{wch:22},{wch:22},{wch:18}].concat(PLANTS.map(function(){return {wch:16};})).concat([{wch:38}]).concat(PLANTS.map(function(){return {wch:16};}));
     ws['!rows'] = [{hpt:32}];
-    styleSheet(ws, {0:true}, {}, null);
+    styleSheet(ws, {0:true}, {9:true}, null);
     var wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Sugestão');
-    var extra = '';
-    if (AG && estoqueMap){
-      var alt = buildAlternativos();
-      XLSX.utils.book_append_sheet(wb, alt.ws, 'Alternativos');
-      extra = ' · ' + alt.count + ' alternativos';
-    } else if (!AG){
-      extra = ' (sem aba Alternativos: agrupamentos não carregados)';
-    } else {
-      extra = ' (sem aba Alternativos: planilha sem aba Estoque)';
-    }
+    var extra = AG && estoqueMap ? '' : (!AG ? ' (agrupamentos não carregados)' : ' (aba Estoque não encontrada)');
     XLSX.writeFile(wb, baseName + '_por_planta.xlsx');
     setMsg('Arquivo baixado!' + extra, AG && estoqueMap ? 'ok' : 'warn');
   });
