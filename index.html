@@ -196,7 +196,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   var HEADER = ['Códigos','Quantidade necessária','Disponibilidade']
     .concat(PLANTS.map(function(p){return 'Comprar\n' + p.name;}))
     .concat(['Alternativos disponíveis'])
-    .concat(PLANTS.map(function(p){return p.name;}));
+    .concat(PLANTS.map(function(p){return 'Saldo Total ' + p.name;}));
 
   function $(id){ return document.getElementById(id); }
   function blank(v){ return v === null || v === undefined || String(v).trim() === ''; }
@@ -509,7 +509,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   }
 
   function alternativosDisponiveis(code){
-    if (!AG) return 'Sem Alternativo';
+    if (!AG) return '-';
     var k = key(code), gs = AG.code2groups.get(k) || [];
     var list = [], seenAlt = {};
     gs.forEach(function(gr){
@@ -518,14 +518,14 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         if (kc !== k && !seenAlt[kc]){ seenAlt[kc] = true; list.push(c); }
       });
     });
-    if (!list.length) return 'Sem Alternativo';
+    if (!list.length) return '-';
     var withStock = [];
     list.forEach(function(c){
       var st = stockOf(c), total = 0;
       PLANTS.forEach(function(p){ total += Number(st[p.id]) || 0; });
       if (total > 0) withStock.push(String(c) + ' (' + total + ')');
     });
-    return withStock.length ? withStock.join(', ') : 'Saldo zerado';
+    return withStock.length ? withStock.join(', ') : '-';
   }
 
   genBtn.addEventListener('click', function(){
@@ -536,7 +536,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     var ws = XLSX.utils.aoa_to_sheet([HEADER].concat(rows));
     ws['!cols'] = [{wch:22},{wch:22},{wch:18}].concat(PLANTS.map(function(){return {wch:16};})).concat([{wch:38}]).concat(PLANTS.map(function(){return {wch:16};}));
     ws['!rows'] = [{hpt:32}];
-    styleSheet(ws, {0:true}, {9:true}, null);
+    styleSheet(ws, {0:true}, {9:true, 10:true, 11:true, 12:true, 13:true, 14:true, 15:true}, null);
+    ws['!autofilter'] = {ref: ws['!ref']};
     var wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Sugestão');
     var extra = AG && estoqueMap ? '' : (!AG ? ' (agrupamentos não carregados)' : ' (aba Estoque não encontrada)');
