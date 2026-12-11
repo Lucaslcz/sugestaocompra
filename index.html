@@ -19,46 +19,62 @@
       radial-gradient(700px 500px at -10% 110%,rgba(40,90,200,.35),transparent 60%),
       linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));
     background-attachment:fixed;
-    display:flex;align-items:center;justify-content:center;padding:20px 24px;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;padding:16px 24px;overflow:hidden;
   }
   .wrap{width:100%;max-width:1120px}
-  header{margin-bottom:18px}
-  .eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:6px}
-  h1{font-size:1.9rem;line-height:1.15;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
-  .sub{margin:0;color:var(--mute);font-size:.98rem}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:14px}
+  .eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:4px}
+  h1{font-size:1.75rem;line-height:1.15;margin:0 0 4px;font-weight:700;letter-spacing:-.01em}
+  .sub{margin:0;color:var(--mute);font-size:.95rem}
+  .tabs{display:flex;gap:6px;background:rgba(255,255,255,.07);border:1px solid var(--glass-b);border-radius:12px;padding:4px;flex-shrink:0}
+  button.tab{background:transparent;box-shadow:none;color:var(--mute);padding:9px 16px;border-radius:9px;font-size:.88rem}
+  button.tab:hover:not(:disabled){background:rgba(255,255,255,.08);transform:none;filter:none}
+  button.tab.active{background:linear-gradient(135deg,#3b8cff,#2166d9);color:#fff;box-shadow:0 4px 14px rgba(33,102,217,.4)}
   .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:18px;align-items:stretch}
-  .card{background:var(--glass);border:1px solid var(--glass-b);border-radius:16px;padding:22px;backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.25);display:flex;flex-direction:column}
-  h2{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin:0 0 14px;font-weight:600}
-  .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;flex:1;min-height:170px;border:2px dashed rgba(124,196,255,.4);border-radius:12px;text-align:center;cursor:pointer;transition:.15s;padding:16px;background:rgba(77,163,255,.05)}
+  .card{background:var(--glass);border:1px solid var(--glass-b);border-radius:16px;padding:20px;backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.25);display:flex;flex-direction:column}
+  h2{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2);margin:0 0 12px;font-weight:600}
+  .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;flex:1;min-height:140px;border:2px dashed rgba(124,196,255,.4);border-radius:12px;text-align:center;cursor:pointer;transition:.15s;padding:14px;background:rgba(77,163,255,.05)}
   .drop:hover,.drop.over{border-color:var(--accent2);background:rgba(77,163,255,.14)}
-  .drop svg{width:38px;height:38px;stroke:var(--accent2)}
-  .drop strong{font-size:1.02rem}
-  .drop span{color:var(--mute);font-size:.85rem}
+  .drop svg{width:34px;height:34px;stroke:var(--accent2)}
+  .drop strong{font-size:1rem}
+  .drop span{color:var(--mute);font-size:.82rem}
   input[type=file]{display:none}
-  .file{margin-top:12px;font-size:.88rem;color:var(--mute);min-height:1.2em;word-break:break-all}
+  .file{margin-top:10px;font-size:.88rem;color:var(--mute);min-height:1.2em;word-break:break-all}
   .file b{color:var(--ink);font-weight:600}
-  .row{display:flex;align-items:center;gap:14px;margin-top:12px}
-  button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:13px 26px;background:linear-gradient(135deg,#3b8cff,#2166d9);color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(33,102,217,.45);transition:.15s}
+  .row{display:flex;align-items:center;gap:14px;margin-top:10px}
+  button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 24px;background:linear-gradient(135deg,#3b8cff,#2166d9);color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(33,102,217,.45);transition:.15s}
   button:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.1)}
   button:disabled{background:rgba(255,255,255,.12);color:rgba(255,255,255,.4);box-shadow:none;cursor:not-allowed}
+  button.ghost{background:transparent;box-shadow:none;border:1px solid var(--glass-b);color:var(--mute);padding:8px 14px;font-size:.8rem}
   .msg{font-size:.9rem;color:var(--mute)}
   .msg.ok{color:var(--ok)} .msg.err{color:var(--err)} .msg.warn{color:var(--warn)}
-  .warn-box{display:none;margin-top:10px;font-size:.8rem;line-height:1.35;color:var(--warn);background:rgba(255,207,92,.08);border:1px solid rgba(255,207,92,.3);border-radius:8px;padding:7px 10px}
-  .stats{display:none;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-  .stat{background:rgba(255,255,255,.07);border:1px solid var(--glass-b);border-radius:10px;padding:8px 6px;text-align:center}
-  .stat b{display:block;font-size:1.25rem}
+  .warn-box{display:none;margin-top:8px;font-size:.78rem;line-height:1.35;color:var(--warn);background:rgba(255,207,92,.08);border:1px solid rgba(255,207,92,.3);border-radius:8px;padding:6px 10px}
+  .stats{display:none;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .stats.two{grid-template-columns:repeat(2,1fr)}
+  .stat{background:rgba(255,255,255,.07);border:1px solid var(--glass-b);border-radius:10px;padding:7px 6px;text-align:center}
+  .stat b{display:block;font-size:1.2rem}
   .stat span{font-size:.7rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
   .stat.a b{color:var(--ok)} .stat.p b{color:var(--warn)} .stat.bad b{color:var(--err)}
-  .plants{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-  .plants li{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:12px;background:rgba(255,255,255,.06);border:1px solid var(--glass-b);border-radius:10px;padding:9px 12px}
+  .agr-status{margin-top:10px;font-size:.78rem;color:var(--mute)}
+  .agr-status.ok{color:var(--ok)} .agr-status.warn{color:var(--warn)}
+  .plants{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .plants li{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:12px;background:rgba(255,255,255,.06);border:1px solid var(--glass-b);border-radius:10px;padding:8px 12px}
   .n{width:26px;height:26px;border-radius:50%;background:rgba(77,163,255,.2);color:var(--accent2);display:grid;place-items:center;font-size:.8rem;font-weight:700}
   .pn{font-weight:600;font-size:.95rem}
   .pn small{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:5px;background:rgba(124,196,255,.16);color:var(--accent2);font-size:.7rem;font-weight:600;letter-spacing:.04em}
   .cnpj{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:.85rem;color:var(--mute);white-space:nowrap}
-  .hint{margin:12px 0 0;font-size:.78rem;color:var(--mute)}
+  .hint{margin:10px 0 0;font-size:.78rem;color:var(--mute);line-height:1.4}
+  label.f{display:block;font-size:.78rem;color:var(--mute);margin:0 0 4px}
+  input[type=text],input[type=password]{width:100%;font:inherit;font-size:.9rem;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--glass-b);border-radius:9px;padding:10px 12px;outline:none}
+  input[type=text]:focus,input[type=password]:focus{border-color:var(--accent2)}
+  .field{margin-bottom:12px}
+  .saved{background:rgba(255,255,255,.06);border:1px solid var(--glass-b);border-radius:10px;padding:10px 12px;font-size:.85rem;margin-bottom:12px}
+  .saved b{color:var(--ink)}
+  .saved.none{color:var(--warn)}
   @media (max-width:860px){
     body{overflow:auto;align-items:flex-start}
     .grid{grid-template-columns:1fr}
+    header{flex-direction:column;align-items:flex-start}
   }
   @media (max-width:480px){ .plants li{grid-template-columns:30px 1fr} .cnpj{grid-column:2} h1{font-size:1.5rem} }
 </style>
@@ -66,12 +82,19 @@
 <body>
 <div class="wrap">
   <header>
-    <span class="eyebrow">Distribuição de estoque</span>
-    <h1>Sugestão De Compra Por Filial Sany</h1>
-    <p class="sub">Envie a planilha de sugestões e gere um Excel com o que comprar em cada planta.</p>
+    <div>
+      <span class="eyebrow">Distribuição de estoque</span>
+      <h1>Sugestão De Compra Por Filial Sany</h1>
+      <p class="sub" id="sub">Envie a planilha de sugestões e gere um Excel com o que comprar em cada planta.</p>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="sug">Sugestão de compra</button>
+      <button class="tab" data-tab="agr">Agrupamentos</button>
+    </nav>
   </header>
 
-  <div class="grid">
+  <!-- ABA 1: SUGESTÃO -->
+  <div class="grid" id="tab-sug">
     <section class="card">
       <h2>1 · Planilha de entrada</h2>
       <label class="drop" id="drop" for="file">
@@ -92,6 +115,7 @@
         <button id="gen" disabled>Gerar arquivo</button>
         <div class="msg" id="msg"></div>
       </div>
+      <div class="agr-status" id="agrStatus"></div>
     </section>
 
     <section class="card">
@@ -104,7 +128,46 @@
         <li><span class="n">5</span><span class="pn">Espirito Santo ES<small>BNA3</small></span><span class="cnpj">09.066.194/0002-83</span></li>
         <li><span class="n">6</span><span class="pn">Parauapebas PA<small>BNA4</small></span><span class="cnpj">09.066.194/0011-74</span></li>
       </ul>
-      <p class="hint">A compra sai da primeira planta com estoque e completa nas seguintes até atender a quantidade.</p>
+      <p class="hint">A compra sai da primeira planta com estoque e completa nas seguintes até atender a quantidade. O Excel gerado tem a aba <b>Sugestão</b> e a aba <b>Alternativos</b> (códigos do mesmo agrupamento).</p>
+    </section>
+  </div>
+
+  <!-- ABA 2: AGRUPAMENTOS -->
+  <div class="grid" id="tab-agr" style="display:none">
+    <section class="card">
+      <h2>1 · Planilha de agrupamentos</h2>
+      <label class="drop" id="dropAgr" for="fileAgr">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <strong>Clique ou arraste a planilha de agrupamentos</strong>
+        <span>Colunas "Códigos" e "Agrupamento" · .xlsx, .xls ou .csv</span>
+      </label>
+      <input type="file" id="fileAgr" accept=".xlsx,.xls,.csv">
+      <div class="file" id="fileNameAgr"></div>
+      <div class="stats two" id="statsAgr">
+        <div class="stat"><b id="aCodes">0</b><span>Códigos</span></div>
+        <div class="stat"><b id="aGroups">0</b><span>Agrupamentos</span></div>
+      </div>
+      <div class="row">
+        <button id="saveAgr" disabled>Salvar agrupamentos</button>
+        <div class="msg" id="msgAgr"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2 · Conexão com o GitHub</h2>
+      <div class="saved none" id="savedBox">Verificando agrupamentos salvos...</div>
+      <div class="field">
+        <label class="f" for="repo">Repositório (usuário/nome)</label>
+        <input type="text" id="repo" value="Lucaslcz/sugestaocompra" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label class="f" for="token">Token do GitHub (permissão Contents: Read and write)</label>
+        <input type="password" id="token" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+      </div>
+      <div class="row" style="margin-top:0">
+        <button class="ghost" id="forget">Esquecer token deste navegador</button>
+      </div>
+      <p class="hint">Cada upload apaga os agrupamentos anteriores e regrava o arquivo <b>agrupamentos.json</b> na raiz do repositório. O token fica guardado só neste navegador.</p>
     </section>
   </div>
 </div>
@@ -117,6 +180,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 </script>
 <script>
 (function(){
+  /* ============ Configuração ============ */
   // Ordem de prioridade (mais próximo -> mais distante)
   var PLANTS = [
     {id:'BNB2', name:'Campinas SP'},
@@ -126,19 +190,101 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     {id:'BNA3', name:'Espirito Santo ES'},
     {id:'BNA4', name:'Parauapebas PA'}
   ];
+  // Localização (aba CNPJ) -> planta
+  var LOC_ALIAS = {'jacarei':'BNA1','minas':'BNA2','espirito santo':'BNA3','parauapebas':'BNA4','minas gerais':'BNA5','campinas':'BNB2'};
+  var JSON_PATH = 'agrupamentos.json';
   var HEADER = ['Códigos','Quantidade necessária','Disponibilidade']
     .concat(PLANTS.map(function(p){return 'Comprar\n' + p.name;}))
     .concat(PLANTS.map(function(p){return p.name;}));
+  var ALT_HEADER = ['Agrupamento','Códigos'].concat(HEADER.slice(1));
 
-  var fileInput = document.getElementById('file');
-  var drop = document.getElementById('drop');
-  var genBtn = document.getElementById('gen');
-  var msg = document.getElementById('msg');
-  var fileName = document.getElementById('fileName');
-  var workbookData = null, baseName = 'estoque';
+  function $(id){ return document.getElementById(id); }
+  function blank(v){ return v === null || v === undefined || String(v).trim() === ''; }
+  function norm(s){ return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim(); }
+  function key(c){ return String(c).trim().toUpperCase().replace(/^0+(?=.)/,''); }
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  function later(fn){ requestAnimationFrame(function(){ setTimeout(fn, 30); }); }
 
-  function setMsg(t, cls){ msg.textContent = t || ''; msg.className = 'msg ' + (cls || ''); }
+  /* ============ Abas ============ */
+  var tabs = document.querySelectorAll('button.tab');
+  Array.prototype.forEach.call(tabs, function(b){
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(tabs, function(x){ x.classList.toggle('active', x === b); });
+      $('tab-sug').style.display = b.dataset.tab === 'sug' ? '' : 'none';
+      $('tab-agr').style.display = b.dataset.tab === 'agr' ? '' : 'none';
+    });
+  });
 
+  /* ============ Agrupamentos (estado) ============ */
+  var AG = null; // {code2group:Map, group2codes:Map, total, groups, updated}
+
+  function buildAG(items, updated){
+    var c2g = new Map(), g2c = new Map(), seen = new Set();
+    items.forEach(function(it){
+      var code = String(it[0]), g = String(it[1]), k = key(code);
+      c2g.set(k, g);
+      var sk = g + '\u0001' + k;
+      if (seen.has(sk)) return; seen.add(sk);
+      if (!g2c.has(g)) g2c.set(g, []);
+      g2c.get(g).push(code);
+    });
+    return {code2group:c2g, group2codes:g2c, total:items.length, groups:g2c.size, updated:updated || null, items:items};
+  }
+  function fmtDate(iso){
+    if (!iso) return '';
+    var d = new Date(iso); if (isNaN(d)) return '';
+    return d.toLocaleString('pt-BR');
+  }
+  function refreshAgrUI(note){
+    var st = $('agrStatus'), box = $('savedBox');
+    if (AG){
+      var txt = AG.total + ' códigos em ' + AG.groups + ' agrupamentos' + (AG.updated ? ' · atualizado em ' + fmtDate(AG.updated) : '');
+      st.textContent = 'Agrupamentos carregados: ' + txt + (note ? ' (' + note + ')' : '');
+      st.className = 'agr-status ok';
+      box.innerHTML = '<b>Salvo atualmente:</b> '; box.appendChild(document.createTextNode(txt + (note ? ' (' + note + ')' : '')));
+      box.className = 'saved';
+    } else {
+      st.textContent = 'Agrupamentos não carregados: o Excel sairá só com a aba Sugestão.';
+      st.className = 'agr-status warn';
+      box.textContent = 'Nenhum agrupamento salvo ainda. Anexe a planilha e clique em Salvar agrupamentos.';
+      box.className = 'saved none';
+    }
+  }
+  function loadSaved(){
+    fetch(JSON_PATH + '?v=' + Date.now(), {cache:'no-store'}).then(function(r){
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.text();
+    }).then(function(txt){
+      var j = JSON.parse(txt);
+      AG = buildAG(j.itens || [], j.atualizadoEm);
+      lsSet('agr_cache_v1', txt);
+      refreshAgrUI();
+    }).catch(function(){
+      var c = lsGet('agr_cache_v1');
+      if (c){
+        try{ var j = JSON.parse(c); AG = buildAG(j.itens || [], j.atualizadoEm); refreshAgrUI('cópia guardada neste navegador'); return; }catch(e){}
+      }
+      AG = null; refreshAgrUI();
+    });
+  }
+
+  /* ============ Leitura de planilhas ============ */
+  function readNames(buf){
+    return XLSX.read(buf, {type:'array', bookSheets:true}).SheetNames;
+  }
+  function sheetRows(ws){
+    return XLSX.utils.sheet_to_json(ws, {header:1, defval:'', raw:true});
+  }
+  var READ_OPTS = {type:'array', cellFormula:false, cellHTML:false, cellStyles:false, dense:true};
+  function readSheets(buf, names){
+    var o = {}; for (var k in READ_OPTS) o[k] = READ_OPTS[k];
+    o.sheets = names;
+    return XLSX.read(buf, o);
+  }
+
+  /* ============ Parsers da aba Solução ============ */
   function toNumber(s){
     s = String(s).trim();
     if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g,'');
@@ -146,8 +292,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     var n = Number(s);
     return isNaN(n) ? s : n;
   }
-
-  // Coluna C: "8001: 26 un (cod. X)" -> 26 ; "Indisponível" -> "Indisponível"
   function parseJacarei(v){
     if (v === null || v === undefined || String(v).trim() === '') return '';
     var t = String(v);
@@ -156,8 +300,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     if (/indispon/i.test(t)) return 'Indisponível';
     return '';
   }
-
-  // Coluna D: "BNA2: 24 un (cod. X) BNA5: 9 un (cod. X)" -> {BNA2:24, BNA5:9}
   function parseOutras(v){
     var res = {};
     if (v === null || v === undefined) return res;
@@ -169,11 +311,10 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
     return res;
   }
-
   function allocate(need, stock){
     var buy = PLANTS.map(function(){ return 0; });
     var n = Number(need);
-    if (isNaN(n) || n <= 0) return {buy:buy, status:''};
+    if (need === '' || isNaN(n) || n <= 0) return {buy:buy, status:''};
     var left = n, got = false;
     PLANTS.forEach(function(p, i){
       var q = stock[p.id];
@@ -185,10 +326,6 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     var status = left <= 0 ? 'Atendido' : (got ? 'Parcial Atendido' : 'Não Atendido');
     return {buy:buy, status:status};
   }
-
-  function blank(v){ return v === null || v === undefined || String(v).trim() === ''; }
-
-  // Localiza a linha de cabeçalho e as colunas pelo texto; se não achar, usa linha 1 e colunas A-D.
   function locate(rows){
     var found = null;
     for (var i = 0; i < Math.min(rows.length, 40) && !found; i++){
@@ -207,9 +344,8 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
     return res;
   }
-
-  function process(rows, loc){
-    var out = [], missStock = 0, missQty = 0;
+  function processRows(rows, loc){
+    var out = [], searched = [], missStock = 0, missQty = 0;
     for (var i = loc.row + 1; i < rows.length; i++){
       var r = rows[i] || [];
       var code = r[loc.code];
@@ -229,88 +365,331 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         else line.push(stock[p.id] !== undefined ? stock[p.id] : 'Indisponível');
       });
       out.push(line);
+      searched.push({code:code, need:need});
     }
-    return {data:out, missStock:missStock, missQty:missQty};
+    return {data:out, searched:searched, missStock:missStock, missQty:missQty};
   }
 
+  /* ============ Aba Estoque ============ */
+  function buildPlantMap(cnpjRows){
+    var m = {};
+    (cnpjRows || []).forEach(function(r){
+      if (blank(r[0]) || blank(r[1])) return;
+      var id = LOC_ALIAS[norm(r[1])];
+      if (id) m[String(r[0]).trim().toUpperCase()] = id;
+    });
+    return m;
+  }
+  function buildEstoque(rows, plantMap){
+    var h = rows[0] || [], iM = 0, iU = 2, iP = 3, iL = 6;
+    h.forEach(function(v, i){
+      var s = String(v).trim().toLowerCase();
+      if (s === 'material') iM = i; else if (s === 'unrestricted') iU = i;
+      else if (s === 'plant') iP = i; else if (s === 'storage location') iL = i;
+    });
+    var valid = {}; PLANTS.forEach(function(p){ valid[p.id] = true; });
+    var map = new Map(), n = 0;
+    for (var i = 1; i < rows.length; i++){
+      var r = rows[i]; if (!r || blank(r[iM])) continue;
+      var pr = String(r[iP]).trim().toUpperCase();
+      var pid = plantMap[pr] || (valid[pr] ? pr : null);
+      if (!pid) continue;
+      var loc = String(r[iL]).trim();
+      if (pid === 'BNA1'){ if (loc !== '8001') continue; }       // Jacareí: só depósito 8001
+      else if (loc === '8005' || loc === '8006') continue;       // demais: exclui 8005 e 8006
+      var q = Number(r[iU]); if (!(q > 0)) continue;
+      var k = key(r[iM]), o = map.get(k);
+      if (!o){ o = {}; map.set(k, o); }
+      o[pid] = (o[pid] || 0) + q; n++;
+    }
+    return map;
+  }
+
+  /* ============ Estado da aba Sugestão ============ */
+  var fileInput = $('file'), drop = $('drop'), genBtn = $('gen'), msg = $('msg'), fileName = $('fileName'), warn = $('warn');
+  var sugData = null, searchedList = null, estoqueMap = null, baseName = 'estoque';
+
+  function setMsg(t, cls){ msg.textContent = t || ''; msg.className = 'msg ' + (cls || ''); }
+  function showWarn(list){
+    if (list.length){ warn.textContent = list.join(' '); warn.style.display = 'block'; }
+    else { warn.textContent = ''; warn.style.display = 'none'; }
+  }
   function renderStats(data){
     var c = {'Atendido':0,'Parcial Atendido':0,'Não Atendido':0};
     data.forEach(function(r){ if (c[r[2]] !== undefined) c[r[2]]++; });
-    document.getElementById('sTotal').textContent = data.length;
-    document.getElementById('sA').textContent = c['Atendido'];
-    document.getElementById('sP').textContent = c['Parcial Atendido'];
-    document.getElementById('sN').textContent = c['Não Atendido'];
-    document.getElementById('stats').style.display = 'grid';
+    $('sTotal').textContent = data.length;
+    $('sA').textContent = c['Atendido'];
+    $('sP').textContent = c['Parcial Atendido'];
+    $('sN').textContent = c['Não Atendido'];
+    $('stats').style.display = 'grid';
   }
 
   function handleFile(f){
     if (!f) return;
-    setMsg('Lendo arquivo...');
-    var warn = document.getElementById('warn'); warn.style.display = 'none'; warn.textContent = '';
-    genBtn.disabled = true; workbookData = null;
+    setMsg('Lendo arquivo (pode levar alguns segundos)...');
+    showWarn([]);
+    genBtn.disabled = true; sugData = null; searchedList = null; estoqueMap = null;
     fileName.innerHTML = 'Arquivo: <b></b>'; fileName.querySelector('b').textContent = f.name;
     baseName = f.name.replace(/\.[^.]+$/, '');
     var reader = new FileReader();
     reader.onload = function(e){
-      try{
-        // lê somente a primeira aba (Solução); ignora Estoque/Alternativas, que são enormes
-        var wb = XLSX.read(e.target.result, {type:'array', sheets:0});
-        var ws = wb.Sheets[wb.SheetNames[0]];
-        var rows = XLSX.utils.sheet_to_json(ws, {header:1, defval:'', raw:true});
-        var loc = locate(rows);
-        var res = process(rows, loc);
-        if (!res.data.length) throw new Error('Nenhum código encontrado na primeira coluna' + (loc.detected ? ' abaixo do cabeçalho (linha ' + (loc.row + 1) + ')' : '') + '. Preencha os códigos e as quantidades antes de anexar.');
-        var msgs = [];
-        if (res.missStock === res.data.length){
-          renderStats(res.data);
-          setMsg('Sem resultados nas colunas de estoque.', 'err');
-          warn.textContent = 'As colunas "Alternativos Disponíveis" e "Disponibilidades em Outras Plantas" estão vazias. Abra a planilha no Excel, aguarde o cálculo das fórmulas (ou pressione F9), salve e anexe de novo.';
-          warn.style.display = 'block';
-          return;
+      later(function(){
+        try{
+          var buf = e.target.result;
+          var all = readNames(buf);
+          var first = all[0], estName = null, cnpjName = null;
+          all.forEach(function(n){
+            if (!estName && /^estoque$/i.test(n.trim())) estName = n;
+            if (!cnpjName && /^cnpj/i.test(n.trim())) cnpjName = n;
+          });
+          var want = [first]; if (estName) want.push(estName); if (cnpjName) want.push(cnpjName);
+          var wb = readSheets(buf, want);
+          var rows = sheetRows(wb.Sheets[first]);
+          var loc = locate(rows);
+          var res = processRows(rows, loc);
+          if (!res.data.length) throw new Error('Nenhum código encontrado na primeira coluna' + (loc.detected ? ' abaixo do cabeçalho (linha ' + (loc.row + 1) + ')' : '') + '. Preencha os códigos e as quantidades antes de anexar.');
+          var msgs = [];
+          if (res.missStock === res.data.length){
+            renderStats(res.data);
+            setMsg('Sem resultados nas colunas de estoque.', 'err');
+            showWarn(['As colunas "Alternativos Disponíveis" e "Disponibilidades em Outras Plantas" estão vazias. Abra a planilha no Excel, aguarde o cálculo das fórmulas (ou pressione F9), salve e anexe de novo.']);
+            return;
+          }
+          if (res.missStock > 0) msgs.push(res.missStock + ' código(s) sem resultado de estoque (colunas C/D vazias). Eles aparecem como Indisponível; confira se o Excel terminou de calcular.');
+          if (res.missQty > 0) msgs.push(res.missQty + ' código(s) sem quantidade necessária. Ficam sem Disponibilidade.');
+          if (estName){
+            var cn = cnpjName ? sheetRows(wb.Sheets[cnpjName]) : [];
+            estoqueMap = buildEstoque(sheetRows(wb.Sheets[estName]), buildPlantMap(cn));
+          } else {
+            msgs.push('Aba "Estoque" não encontrada: o Excel sairá só com a aba Sugestão.');
+          }
+          sugData = res.data; searchedList = res.searched;
+          renderStats(sugData);
+          genBtn.disabled = false;
+          setMsg('Pronto para gerar.', 'ok');
+          showWarn(msgs);
+        }catch(err){
+          sugData = null; genBtn.disabled = true;
+          setMsg('Erro ao ler o arquivo: ' + err.message, 'err');
         }
-        if (res.missStock > 0) msgs.push(res.missStock + ' código(s) sem resultado de estoque (colunas C/D vazias). Eles aparecem como Indisponível; confira se o Excel terminou de calcular.');
-        if (res.missQty > 0) msgs.push(res.missQty + ' código(s) sem quantidade necessária. Ficam sem Disponibilidade.');
-        workbookData = res.data;
-        renderStats(workbookData);
-        genBtn.disabled = false;
-        setMsg('Pronto para gerar.', 'ok');
-        if (msgs.length){ warn.textContent = msgs.join(' '); warn.style.display = 'block'; }
-      }catch(err){
-        workbookData = null; genBtn.disabled = true;
-        setMsg('Erro ao ler o arquivo: ' + err.message, 'err');
-      }
+      });
     };
     reader.readAsArrayBuffer(f);
   }
 
-  fileInput.addEventListener('change', function(){ handleFile(fileInput.files[0]); });
+  fileInput.addEventListener('change', function(){ handleFile(fileInput.files[0]); fileInput.value = ''; });
   ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add('over'); }); });
   ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove('over'); }); });
   drop.addEventListener('drop', function(e){ handleFile(e.dataTransfer.files[0]); });
 
-  genBtn.addEventListener('click', function(){
-    if (!workbookData) return;
-    var ws = XLSX.utils.aoa_to_sheet([HEADER].concat(workbookData));
-    // Estilos: colunas A e C à esquerda; B e D..J centralizadas; cabeçalho amarelo
-    var leftCols = {0:true};
+  /* ============ Geração do Excel ============ */
+  var THIN = {style:'thin', color:{rgb:'BFBFBF'}};
+  function styleSheet(ws, leftCols, wrapCols, blockEnds){
     var range = XLSX.utils.decode_range(ws['!ref']);
     for (var R = range.s.r; R <= range.e.r; R++){
       for (var C = range.s.c; C <= range.e.c; C++){
         var addr = XLSX.utils.encode_cell({r:R, c:C});
         var cell = ws[addr];
-        if (!cell) continue;
-        var st = {alignment:{horizontal: leftCols[C] ? 'left' : 'center', vertical:'center', wrapText: R === 0}};
+        if (!cell){ if (!(blockEnds && C === 0)) continue; cell = ws[addr] = {t:'s', v:''}; }
+        var st = {alignment:{horizontal: leftCols[C] ? 'left' : 'center', vertical:'center', wrapText: R === 0 || !!wrapCols[C]}};
         if (R === 0) st.fill = {patternType:'solid', fgColor:{rgb:'FFFF00'}};
+        if (blockEnds && blockEnds[R]) st.border = {bottom:THIN};
         cell.s = st;
       }
     }
+  }
+
+  function stockOf(code){
+    var o = (estoqueMap && estoqueMap.get(key(code))) || {};
+    return o;
+  }
+
+  function buildAlternativos(){
+    var rows = [ALT_HEADER], merges = [], blockEnds = {}, altCount = 0;
+    searchedList.forEach(function(s){
+      var k = key(s.code), g = AG.code2group.get(k);
+      var list = [];
+      if (g){
+        (AG.group2codes.get(g) || []).forEach(function(c){ if (key(c) !== k) list.push(c); });
+      }
+      var start = rows.length;
+      var label = (g ? g : '—') + '\n' + s.code;
+      if (!list.length){
+        var empty = [label, 'Sem alternativos', '', ''];
+        for (var i = 0; i < PLANTS.length * 2; i++) empty.push('');
+        rows.push(empty);
+      } else {
+        list.forEach(function(c, idx){
+          var st = stockOf(c), stock = {};
+          PLANTS.forEach(function(p){ if (st[p.id] > 0) stock[p.id] = st[p.id]; });
+          var al = allocate(s.need, stock);
+          var line = [idx === 0 ? label : '', c, s.need, al.status].concat(al.buy);
+          PLANTS.forEach(function(p){ line.push(stock[p.id] !== undefined ? stock[p.id] : 'Indisponível'); });
+          rows.push(line);
+          altCount++;
+        });
+      }
+      var end = rows.length - 1;
+      if (end > start) merges.push({s:{r:start, c:0}, e:{r:end, c:0}});
+      blockEnds[end] = true;
+    });
+    var ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!merges'] = merges;
+    ws['!cols'] = [{wch:24},{wch:26},{wch:16},{wch:18}].concat(PLANTS.map(function(){return {wch:16};})).concat(PLANTS.map(function(){return {wch:16};}));
+    ws['!rows'] = [{hpt:32}];
+    styleSheet(ws, {1:true}, {0:true}, blockEnds);
+    return {ws:ws, count:altCount};
+  }
+
+  genBtn.addEventListener('click', function(){
+    if (!sugData) return;
+    var ws = XLSX.utils.aoa_to_sheet([HEADER].concat(sugData));
     ws['!cols'] = [{wch:22},{wch:22},{wch:18}].concat(PLANTS.map(function(){return {wch:16};})).concat(PLANTS.map(function(){return {wch:16};}));
     ws['!rows'] = [{hpt:32}];
+    styleSheet(ws, {0:true}, {}, null);
     var wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Estoque');
+    XLSX.utils.book_append_sheet(wb, ws, 'Sugestão');
+    var extra = '';
+    if (AG && estoqueMap){
+      var alt = buildAlternativos();
+      XLSX.utils.book_append_sheet(wb, alt.ws, 'Alternativos');
+      extra = ' · ' + alt.count + ' alternativos';
+    } else if (!AG){
+      extra = ' (sem aba Alternativos: agrupamentos não carregados)';
+    } else {
+      extra = ' (sem aba Alternativos: planilha sem aba Estoque)';
+    }
     XLSX.writeFile(wb, baseName + '_por_planta.xlsx');
-    setMsg('Arquivo baixado!', 'ok');
+    setMsg('Arquivo baixado!' + extra, AG && estoqueMap ? 'ok' : 'warn');
   });
+
+  /* ============ Aba Agrupamentos: leitura ============ */
+  var fileAgr = $('fileAgr'), dropAgr = $('dropAgr'), saveBtn = $('saveAgr'), msgAgr = $('msgAgr');
+  var pendingItems = null;
+  function setMsgAgr(t, cls){ msgAgr.textContent = t || ''; msgAgr.className = 'msg ' + (cls || ''); }
+
+  function parseAgrupamentos(rows){
+    var hi = -1, ic = -1, ia = -1;
+    for (var i = 0; i < Math.min(rows.length, 30) && hi < 0; i++){
+      var r = rows[i] || [], c = -1, a = -1;
+      for (var k = 0; k < r.length; k++){
+        var s = String(r[k]);
+        if (a < 0 && /agrupamento/i.test(s)) a = k;
+        else if (c < 0 && /c[oó]digo|codifica/i.test(s)) c = k;
+      }
+      if (c >= 0 && a >= 0){ hi = i; ic = c; ia = a; }
+    }
+    if (hi < 0) throw new Error('Não encontrei as colunas "Códigos" e "Agrupamento" no cabeçalho.');
+    var items = [], last = '';
+    for (var j = hi + 1; j < rows.length; j++){
+      var rr = rows[j] || [];
+      var g = rr[ia], code = rr[ic];
+      if (!blank(g)) last = String(g).split(/\r?\n/)[0].trim();   // célula mesclada: repete o agrupamento
+      if (blank(code) || !last) continue;
+      items.push([String(code).trim(), last]);
+    }
+    return items;
+  }
+
+  function handleAgr(f){
+    if (!f) return;
+    setMsgAgr('Lendo arquivo...'); saveBtn.disabled = true; pendingItems = null;
+    $('fileNameAgr').innerHTML = 'Arquivo: <b></b>'; $('fileNameAgr').querySelector('b').textContent = f.name;
+    var reader = new FileReader();
+    reader.onload = function(e){
+      later(function(){
+        try{
+          var buf = e.target.result, names = readNames(buf);
+          var pick = names[0];
+          names.forEach(function(n){ if (/^alternativas?$/i.test(n.trim())) pick = n; });
+          var wb = readSheets(buf, [pick]);
+          var items = parseAgrupamentos(sheetRows(wb.Sheets[pick]));
+          if (!items.length) throw new Error('Nenhuma linha com código e agrupamento encontrada.');
+          pendingItems = items;
+          var groups = new Set(items.map(function(x){ return x[1]; }));
+          $('aCodes').textContent = items.length; $('aGroups').textContent = groups.size;
+          $('statsAgr').style.display = 'grid';
+          saveBtn.disabled = false;
+          setMsgAgr('Pronto para salvar.', 'ok');
+        }catch(err){
+          $('statsAgr').style.display = 'none';
+          setMsgAgr('Erro ao ler o arquivo: ' + err.message, 'err');
+        }
+      });
+    };
+    reader.readAsArrayBuffer(f);
+  }
+  fileAgr.addEventListener('change', function(){ handleAgr(fileAgr.files[0]); fileAgr.value = ''; });
+  ['dragenter','dragover'].forEach(function(ev){ dropAgr.addEventListener(ev, function(e){ e.preventDefault(); dropAgr.classList.add('over'); }); });
+  ['dragleave','drop'].forEach(function(ev){ dropAgr.addEventListener(ev, function(e){ e.preventDefault(); dropAgr.classList.remove('over'); }); });
+  dropAgr.addEventListener('drop', function(e){ handleAgr(e.dataTransfer.files[0]); });
+
+  /* ============ Aba Agrupamentos: gravar no GitHub ============ */
+  function toBase64(str){
+    var bytes = new TextEncoder().encode(str), CH = 0x8000, bin = '';
+    for (var i = 0; i < bytes.length; i += CH) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(bin);
+  }
+  function ghFetch(url, token, opts){
+    opts = opts || {};
+    opts.headers = Object.assign({'Authorization':'Bearer ' + token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28'}, opts.headers || {});
+    return fetch(url, opts).then(function(r){
+      if (r.ok) return r.json();
+      return r.json().catch(function(){ return {}; }).then(function(j){
+        var e = new Error(j.message || ('HTTP ' + r.status)); e.status = r.status; throw e;
+      });
+    });
+  }
+  function ghErrorText(e){
+    if (e.status === 401) return 'Token inválido ou expirado.';
+    if (e.status === 403) return 'Sem permissão. O token precisa de "Contents: Read and write" neste repositório.';
+    if (e.status === 404) return 'Repositório não encontrado ou token sem acesso a ele. Confira o nome e as permissões.';
+    if (e.status === 409 || e.status === 422) return 'Conflito ao gravar (o arquivo mudou). Tente salvar de novo.';
+    return e.message || 'Falha de rede.';
+  }
+
+  function saveToGitHub(){
+    if (!pendingItems) return;
+    var repo = $('repo').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, '');
+    var token = $('token').value.trim();
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)){ setMsgAgr('Informe o repositório no formato usuário/nome.', 'err'); return; }
+    if (!token){ setMsgAgr('Cole o token do GitHub.', 'err'); return; }
+    saveBtn.disabled = true; setMsgAgr('Salvando no GitHub...');
+    var now = new Date().toISOString();
+    var payload = JSON.stringify({versao:1, atualizadoEm:now, total:pendingItems.length, itens:pendingItems});
+    var base = 'https://api.github.com/repos/' + repo;
+    var branch;
+    ghFetch(base, token).then(function(info){
+      branch = info.default_branch || 'main';
+      return ghFetch(base + '/contents/?ref=' + encodeURIComponent(branch) + '&t=' + Date.now(), token).catch(function(e){
+        if (e.status === 404) return [];   // repositório vazio
+        throw e;
+      });
+    }).then(function(list){
+      var sha = null;
+      (Array.isArray(list) ? list : []).forEach(function(f){ if (f.name === JSON_PATH) sha = f.sha; });
+      var body = {message:'Atualiza agrupamentos (' + pendingItems.length + ' códigos)', content:toBase64(payload), branch:branch};
+      if (sha) body.sha = sha;
+      return ghFetch(base + '/contents/' + JSON_PATH, token, {method:'PUT', body:JSON.stringify(body), headers:{'Content-Type':'application/json'}});
+    }).then(function(){
+      lsSet('agr_token', token); lsSet('agr_repo', repo);
+      lsSet('agr_cache_v1', payload);
+      AG = buildAG(pendingItems, now);
+      refreshAgrUI('salvo agora; o site publica em cerca de 1 minuto');
+      setMsgAgr('Salvo! Já vale neste navegador; em ~1 minuto vale para todos.', 'ok');
+    }).catch(function(e){
+      setMsgAgr(ghErrorText(e), 'err');
+      saveBtn.disabled = false;
+    });
+  }
+  saveBtn.addEventListener('click', saveToGitHub);
+  $('forget').addEventListener('click', function(){ lsDel('agr_token'); $('token').value = ''; setMsgAgr('Token removido deste navegador.', 'ok'); });
+
+  /* ============ Início ============ */
+  var sr = lsGet('agr_repo'), stk = lsGet('agr_token');
+  if (sr) $('repo').value = sr;
+  if (stk) $('token').value = stk;
+  loadSaved();
 })();
 </script>
 </body>
