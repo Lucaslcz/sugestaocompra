@@ -196,7 +196,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   var HEADER = ['Códigos','Quantidade necessária','Disponibilidade']
     .concat(PLANTS.map(function(p){return 'Comprar\n' + p.name;}))
     .concat(['Alternativos disponíveis'])
-    .concat(PLANTS.map(function(p){return 'Saldo Total ' + p.name;}));
+    .concat(PLANTS.map(function(p){return 'Saldo Total\n' + p.name;}));
 
   function $(id){ return document.getElementById(id); }
   function blank(v){ return v === null || v === undefined || String(v).trim() === ''; }
